@@ -24,6 +24,30 @@
           "value": "七条递推刻画了宽度固定时，单缺陷着色模式数随高度的变化。该计数也给出四态反铁磁 Potts 模型中恰有一条未满足键的能级在颜色重标号下的简并度。"
         }
       },
+      "review": {
+        "boundary_cases": "Height minima are 7, 4, 6, 8, 8, 8, 8. All lagged heights are positive. Width one removes the horizontal and both diagonal edge families.",
+        "correspondence": {
+          "conclusion": "The seven integer recurrence equalities hold together, with each a_k taken at the stated heights and fixed width. The direction is a proof of the conjunction.",
+          "correspondence": "The four finite sums match the four edge directions and the finite function filter matches the two selection predicates. Each recurrence is a separate conjunct with the source’s exact coefficients and lags.",
+          "definitions": "Use free rectangular king adjacency, count each monochromatic unordered bond once, and count the row-major normalized colourings with exactly one defect.",
+          "hypotheses": "The width is fixed separately in each clause. The natural height is strictly greater than 6, 3, 5, 7, 7, 7 or 7 in the matching clause.",
+          "reviewer": "site-review--yC-BwKWM3LL_TvqlRYnzAtvdiqkA9COxjB6l5reacM",
+          "scope": "The frozen target contains all seven fixed-width column claims. The diagonal recurrence and the separately attributed ordinary generating-function identities have distinct statements.",
+          "source_statement": "OEIS A229578 NAME and the complete FORMULA block, under “Empirical for column k:”, specify the finite count and seven conjectural column identities."
+        },
+        "dependencies": "The proposition uses only the finite counting definitions in Target. The fixed HardinA229578.result is subsequent proof evidence, with the citation bridge identifying the two counts.",
+        "domains": "Positive grid dimensions and the palette Fin 4 give finite counts. Heights in Lean are natural, and integer casts occur on every term of each signed recurrence.",
+        "evidence": {
+          "audit_sha256": "5e500df6d8b129d5e5a73820d8bf7c36440ff6d75168f9b03032182d4650f791",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1caeef34fdee970868647fd8d7952da173d270238c0682763a076d05519dcee0"
+        },
+        "nonvacuity": "Each clause has an infinite set of heights because the antecedent is a strict finite lower bound on a natural number. The count is defined independently of whether a given board admits a one-defect colouring.",
+        "preparer": "site-publication-ff6635373f5f9d75c91730178b64b9c1bec66771",
+        "reviewer": "site-review--yC-BwKWM3LL_TvqlRYnzAtvdiqkA9COxjB6l5reacM",
+        "source_sha256": "978b4a50cc9d9abf60fcfaaff07572f50d5198dfd77fb61eca2f709eb385ca8d",
+        "target_digest": "b632ff9da7f3acaefbb6bb6af0e4c022edba856485fd00d894d5f7013c60f307"
+      },
       "source": {
         "authors": [
           "R. H. Hardin"
@@ -34,7 +58,7 @@
         "revision": "ff6635373f5f9d75c91730178b64b9c1bec66771",
         "sha256": "978b4a50cc9d9abf60fcfaaff07572f50d5198dfd77fb61eca2f709eb385ca8d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b632ff9da7f3acaefbb6bb6af0e4c022edba856485fd00d894d5f7013c60f307"
     }
   }
