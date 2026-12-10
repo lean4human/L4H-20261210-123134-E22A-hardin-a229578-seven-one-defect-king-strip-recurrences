@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-123134-E22A-hardin-a229578-seven-one-defect-king-strip-recurrences",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $T(n,k)$ count the colourings in the definition below, and put $a_k(n)=T(n,k)$. Do all seven recurrences recorded empirically in OEIS A229578 hold for every natural height $n$ in their stated ranges?\n\nFor width $1$, the proposed recurrence is\n$$\na_1(n)=8a_1(n-1)-22a_1(n-2)+24a_1(n-3)-9a_1(n-4),\\qquad n>6.\n$$\n\nFor width $2$, it is\n$$\na_2(n)=4a_2(n-1)-4a_2(n-2),\\qquad n>3.\n$$\n\nFor width $3$ at every $n>5$, and separately for each width $k\\in\\{4,5,6,7\\}$ at every $n>7$, it is\n$$\na_k(n)=6a_k(n-1)-13a_k(n-2)+12a_k(n-3)-4a_k(n-4).\n$$\n\nAll arithmetic on the counts is in $\\mathbb{Z}$.",
+          "title": "Hardin’s seven one-defect king-strip recurrences (OEIS A229578)",
+          "value": "The recurrences describe how the number of one-defect colour patterns grows with the height at each of seven fixed widths. These counts also give the degeneracy of the one-unsatisfied-bond level in the four-state antiferromagnetic Potts model, modulo colour relabelling."
+        },
+        "zh": {
+          "statement": "设 $T(n,k)$ 为满足下列定义的着色数，记 $a_k(n)=T(n,k)$。OEIS A229578 列出的七条经验递推是否都对各自范围内的每个自然数高度 $n$ 成立？\n\n宽度为 $1$ 时，所问递推为\n$$\na_1(n)=8a_1(n-1)-22a_1(n-2)+24a_1(n-3)-9a_1(n-4),\\qquad n>6.\n$$\n\n宽度为 $2$ 时，所问递推为\n$$\na_2(n)=4a_2(n-1)-4a_2(n-2),\\qquad n>3.\n$$\n\n宽度为 $3$ 时，取每个 $n>5$。宽度 $k$ 分别取 $4,5,6,7$ 时，各取每个 $n>7$。这五列的递推均为\n$$\na_k(n)=6a_k(n-1)-13a_k(n-2)+12a_k(n-3)-4a_k(n-4).\n$$\n\n计数值之间的运算均在 $\\mathbb{Z}$ 中进行。",
+          "title": "Hardin 的七条单缺陷王格条带递推（OEIS A229578）",
+          "value": "七条递推刻画了宽度固定时，单缺陷着色模式数随高度的变化。该计数也给出四态反铁磁 Potts 模型中恰有一条未满足键的能级在颜色重标号下的简并度。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. H. Hardin"
+        ],
+        "locator": "OEIS A229578, NAME and FORMULA under “Empirical for column k:”, all seven lines k=1 through k=7. The AUTHOR field credits R. H. Hardin and gives 26 September 2013.",
+        "path": "README.md",
+        "prior_credit": "A229578 credits R. H. Hardin and labels the seven lines empirical. The TrureTuring archive credits Chang and Shrock (2001) with a partition-function result implying the k=2 line. The fixed TrureTuring theorem HardinA229578.result proves the full conjunction, including the other six lines and every stated threshold.",
+        "revision": "ff6635373f5f9d75c91730178b64b9c1bec66771",
+        "sha256": "978b4a50cc9d9abf60fcfaaff07572f50d5198dfd77fb61eca2f709eb385ca8d"
+      },
+      "state": "preparing",
+      "target_digest": "b632ff9da7f3acaefbb6bb6af0e4c022edba856485fd00d894d5f7013c60f307"
+    }
+  }
 }
