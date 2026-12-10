@@ -1,0 +1,141 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For positive integers $n,k$, use an $n\\times k$ rectangular grid with free boundaries. A bond joins two cells one horizontal, vertical or diagonal king move apart. Include both diagonal directions and count each unordered bond once.",
+      "id": "free-king-grid",
+      "lean_fragment": "private def hardinA229578Lo {m : ℕ} (i : Fin (m - 1)) : Fin m :=\n  ⟨i.val, by omega⟩\n\nprivate def hardinA229578Hi {m : ℕ} (i : Fin (m - 1)) : Fin m :=\n  ⟨i.val + 1, by omega⟩\n\n/-- Count monochromatic bonds in the horizontal, vertical and two diagonal directions. -/\ndef hardinA229578Defects {n k : ℕ} (f : Fin n × Fin k → Fin 4) : ℕ :=\n  (∑ i : Fin n, ∑ j : Fin (k - 1),\n    if f (i, hardinA229578Lo j) = f (i, hardinA229578Hi j) then 1 else 0) +\n  (∑ i : Fin (n - 1), ∑ j : Fin k,\n    if f (hardinA229578Lo i, j) = f (hardinA229578Hi i, j) then 1 else 0) +\n  (∑ i : Fin (n - 1), ∑ j : Fin (k - 1),\n    if f (hardinA229578Lo i, hardinA229578Lo j) =\n      f (hardinA229578Hi i, hardinA229578Hi j) then 1 else 0) +\n  (∑ i : Fin (n - 1), ∑ j : Fin (k - 1),\n    if f (hardinA229578Lo i, hardinA229578Hi j) =\n      f (hardinA229578Hi i, hardinA229578Lo j) then 1 else 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A colouring assigns each cell one of $0,1,2,3$. It has exactly one defect if exactly one bond has equal colours at its two cells.",
+      "id": "one-monochromatic-bond",
+      "lean_fragment": "/-- Count the row-major canonical colourings with one monochromatic bond. -/\nnoncomputable def hardinA229578Count (n k : ℕ) : ℕ := by\n  classical\n  exact (Finset.univ.filter fun f : Fin n × Fin k → Fin 4 =>\n    hardinA229578Defects f = 1 ∧ hardinA229578Canonical f).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Read the cells from left to right within each row, with rows taken from top to bottom. The distinct colours in order of first appearance must form an initial segment of $0,1,2,3$. This convention counts each colour-relabelling class once and does not require all four colours to appear. Cell positions are kept fixed.",
+      "id": "row-major-colour-normalization",
+      "lean_fragment": "/-- Every smaller colour must occur earlier in the row-major word. -/\ndef hardinA229578Canonical {n k : ℕ} (f : Fin n × Fin k → Fin 4) : Prop :=\n  let word : Fin (n * k) → Fin 4 := fun i => f (finProdFinEquiv.symm i)\n  ∀ i b, b < word i → ∃ j, j < i ∧ word j = b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $T(n,k)$ count the colourings in the definition below, and put $a_k(n)=T(n,k)$. Do all seven recurrences recorded empirically in OEIS A229578 hold for every natural height $n$ in their stated ranges?",
+      "id": "column-count-and-quantifier",
+      "lean_fragment": "/-- Count the row-major canonical colourings with one monochromatic bond. -/\nnoncomputable def hardinA229578Count (n k : ℕ) : ℕ := by\n  classical\n  exact (Finset.univ.filter fun f : Fin n × Fin k → Fin 4 =>\n    hardinA229578Defects f = 1 ∧ hardinA229578Canonical f).card\n\n/-- The seven empirical column recurrences of OEIS A229578. -/\ndef wishpool_target_prop : Prop :=\n    (∀ n : ℕ, 6 < n → (hardinA229578Count n 1 : ℤ) =",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "All arithmetic on the counts is in $\\mathbb{Z}$.",
+      "id": "integer-count-arithmetic",
+      "lean_fragment": "    (∀ n : ℕ, 6 < n → (hardinA229578Count n 1 : ℤ) =\n      8*(hardinA229578Count (n-1) 1 : ℤ)-22*(hardinA229578Count (n-2) 1 : ℤ)+\n        24*(hardinA229578Count (n-3) 1 : ℤ)-9*(hardinA229578Count (n-4) 1 : ℤ)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For width $1$, the proposed recurrence is\n$$\na_1(n)=8a_1(n-1)-22a_1(n-2)+24a_1(n-3)-9a_1(n-4),\\qquad n>6.\n$$",
+      "id": "width-1-recurrence",
+      "lean_fragment": "    (∀ n : ℕ, 6 < n → (hardinA229578Count n 1 : ℤ) =\n      8*(hardinA229578Count (n-1) 1 : ℤ)-22*(hardinA229578Count (n-2) 1 : ℤ)+\n        24*(hardinA229578Count (n-3) 1 : ℤ)-9*(hardinA229578Count (n-4) 1 : ℤ)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For width $2$, it is\n$$\na_2(n)=4a_2(n-1)-4a_2(n-2),\\qquad n>3.\n$$",
+      "id": "width-2-recurrence",
+      "lean_fragment": "    (∀ n : ℕ, 3 < n → (hardinA229578Count n 2 : ℤ) =\n      4*(hardinA229578Count (n-1) 2 : ℤ)-4*(hardinA229578Count (n-2) 2 : ℤ)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For width $3$ at every $n>5$, and separately for each width $k\\in\\{4,5,6,7\\}$ at every $n>7$, it is\n$$\na_k(n)=6a_k(n-1)-13a_k(n-2)+12a_k(n-3)-4a_k(n-4).\n$$",
+      "id": "width-3-recurrence",
+      "lean_fragment": "    (∀ n : ℕ, 5 < n → (hardinA229578Count n 3 : ℤ) =\n      6*(hardinA229578Count (n-1) 3 : ℤ)-13*(hardinA229578Count (n-2) 3 : ℤ)+\n        12*(hardinA229578Count (n-3) 3 : ℤ)-4*(hardinA229578Count (n-4) 3 : ℤ)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For width $3$ at every $n>5$, and separately for each width $k\\in\\{4,5,6,7\\}$ at every $n>7$, it is\n$$\na_k(n)=6a_k(n-1)-13a_k(n-2)+12a_k(n-3)-4a_k(n-4).\n$$",
+      "id": "width-4-recurrence",
+      "lean_fragment": "    (∀ n : ℕ, 7 < n → (hardinA229578Count n 4 : ℤ) =\n      6*(hardinA229578Count (n-1) 4 : ℤ)-13*(hardinA229578Count (n-2) 4 : ℤ)+\n        12*(hardinA229578Count (n-3) 4 : ℤ)-4*(hardinA229578Count (n-4) 4 : ℤ)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For width $3$ at every $n>5$, and separately for each width $k\\in\\{4,5,6,7\\}$ at every $n>7$, it is\n$$\na_k(n)=6a_k(n-1)-13a_k(n-2)+12a_k(n-3)-4a_k(n-4).\n$$",
+      "id": "width-5-recurrence",
+      "lean_fragment": "    (∀ n : ℕ, 7 < n → (hardinA229578Count n 5 : ℤ) =\n      6*(hardinA229578Count (n-1) 5 : ℤ)-13*(hardinA229578Count (n-2) 5 : ℤ)+\n        12*(hardinA229578Count (n-3) 5 : ℤ)-4*(hardinA229578Count (n-4) 5 : ℤ)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For width $3$ at every $n>5$, and separately for each width $k\\in\\{4,5,6,7\\}$ at every $n>7$, it is\n$$\na_k(n)=6a_k(n-1)-13a_k(n-2)+12a_k(n-3)-4a_k(n-4).\n$$",
+      "id": "width-6-recurrence",
+      "lean_fragment": "    (∀ n : ℕ, 7 < n → (hardinA229578Count n 6 : ℤ) =\n      6*(hardinA229578Count (n-1) 6 : ℤ)-13*(hardinA229578Count (n-2) 6 : ℤ)+\n        12*(hardinA229578Count (n-3) 6 : ℤ)-4*(hardinA229578Count (n-4) 6 : ℤ)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For width $3$ at every $n>5$, and separately for each width $k\\in\\{4,5,6,7\\}$ at every $n>7$, it is\n$$\na_k(n)=6a_k(n-1)-13a_k(n-2)+12a_k(n-3)-4a_k(n-4).\n$$",
+      "id": "width-7-recurrence",
+      "lean_fragment": "    (∀ n : ℕ, 7 < n → (hardinA229578Count n 7 : ℤ) =\n      6*(hardinA229578Count (n-1) 7 : ℤ)-13*(hardinA229578Count (n-2) 7 : ℤ)+\n        12*(hardinA229578Count (n-3) 7 : ℤ)-4*(hardinA229578Count (n-4) 7 : ℤ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ff6635373f5f9d75c91730178b64b9c1bec66771",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the full conjunction of seven empirical recurrence lines with their individual strict cutoffs and literal canonical counts.",
+      "credit": "A229578 credits R. H. Hardin and dates the entry to 26 September 2013. The archive attributes the width-two implication to Chang and Shrock (2001). The fixed TrureTuring declaration proves the complete conjunction.",
+      "motivation": "The seven fixed-width recurrences describe the growth of one-defect colour patterns as height increases. With equal antiferromagnetic bond penalties, the counts give the one-unsatisfied-bond degeneracy modulo colour relabelling.",
+      "statement": "Let $T(n,k)$ count the colourings in the definition below, and put $a_k(n)=T(n,k)$. Do all seven recurrences recorded empirically in OEIS A229578 hold for every natural height $n$ in their stated ranges?\n\nFor width $1$, the proposed recurrence is\n$$\na_1(n)=8a_1(n-1)-22a_1(n-2)+24a_1(n-3)-9a_1(n-4),\\qquad n>6.\n$$\n\nFor width $2$, it is\n$$\na_2(n)=4a_2(n-1)-4a_2(n-2),\\qquad n>3.\n$$\n\nFor width $3$ at every $n>5$, and separately for each width $k\\in\\{4,5,6,7\\}$ at every $n>7$, it is\n$$\na_k(n)=6a_k(n-1)-13a_k(n-2)+12a_k(n-3)-4a_k(n-4).\n$$\n\nAll arithmetic on the counts is in $\\mathbb{Z}$.",
+      "title": "Hardin’s seven one-defect king-strip recurrences (OEIS A229578)"
+    },
+    "zh": {
+      "contribution": "将七条经验列递推同时形式化，保留各列原有的严格高度下界，以及按行优先规范化后所得的着色计数。",
+      "credit": "OEIS A229578 的作者栏署名 R. H. Hardin，条目日期为 2013 年 9 月 26 日。TrureTuring 档案将宽度二的递推推论归功于 Chang 与 Shrock（2001），固定的 TrureTuring 声明证明七条递推的完整合取。",
+      "motivation": "七条固定宽度的递推刻画单缺陷着色模式数随高度的变化。若每条同色边承担相同的反铁磁能量罚值，该计数也给出按颜色重标号取等价后，恰有一条未满足边的能级简并度。",
+      "statement": "设 $T(n,k)$ 为满足下列定义的着色数，记 $a_k(n)=T(n,k)$。OEIS A229578 列出的七条经验递推是否都对各自范围内的每个自然数高度 $n$ 成立？\n\n宽度为 $1$ 时，所问递推为\n$$\na_1(n)=8a_1(n-1)-22a_1(n-2)+24a_1(n-3)-9a_1(n-4),\\qquad n>6.\n$$\n\n宽度为 $2$ 时，所问递推为\n$$\na_2(n)=4a_2(n-1)-4a_2(n-2),\\qquad n>3.\n$$\n\n宽度为 $3$ 时，取每个 $n>5$。宽度 $k$ 分别取 $4,5,6,7$ 时，各取每个 $n>7$。这五列的递推均为\n$$\na_k(n)=6a_k(n-1)-13a_k(n-2)+12a_k(n-3)-4a_k(n-4).\n$$\n\n计数值之间的运算均在 $\\mathbb{Z}$ 中进行。",
+      "title": "Hardin 的七条单缺陷王格条带递推（OEIS A229578）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-123134-E22A-hardin-a229578-seven-one-defect-king-strip-recurrences",
+  "review_scope": {
+    "boundary_cases": "Height minima are 7, 4, 6, 8, 8, 8, 8. All lagged heights are positive. Width one removes the horizontal and both diagonal edge families.",
+    "correspondence": {
+      "conclusion": "The seven integer recurrence equalities hold together, with each a_k taken at the stated heights and fixed width. The direction is a proof of the conjunction.",
+      "correspondence": "The four finite sums match the four edge directions and the finite function filter matches the two selection predicates. Each recurrence is a separate conjunct with the source’s exact coefficients and lags.",
+      "definitions": "Use free rectangular king adjacency, count each monochromatic unordered bond once, and count the row-major normalized colourings with exactly one defect.",
+      "hypotheses": "The width is fixed separately in each clause. The natural height is strictly greater than 6, 3, 5, 7, 7, 7 or 7 in the matching clause.",
+      "reviewer": "site-review--yC-BwKWM3LL_TvqlRYnzAtvdiqkA9COxjB6l5reacM",
+      "scope": "The frozen target contains all seven fixed-width column claims. The diagonal recurrence and the separately attributed ordinary generating-function identities have distinct statements.",
+      "source_statement": "OEIS A229578 NAME and the complete FORMULA block, under “Empirical for column k:”, specify the finite count and seven conjectural column identities."
+    },
+    "dependencies": "The proposition uses only the finite counting definitions in Target. The fixed HardinA229578.result is subsequent proof evidence, with the citation bridge identifying the two counts.",
+    "domains": "Positive grid dimensions and the palette Fin 4 give finite counts. Heights in Lean are natural, and integer casts occur on every term of each signed recurrence.",
+    "nonvacuity": "Each clause has an infinite set of heights because the antecedent is a strict finite lower bound on a natural number. The count is defined independently of whether a given board admits a one-defect colouring.",
+    "preparer": "site-publication-ff6635373f5f9d75c91730178b64b9c1bec66771",
+    "reviewer": "site-review--yC-BwKWM3LL_TvqlRYnzAtvdiqkA9COxjB6l5reacM",
+    "source_sha256": "978b4a50cc9d9abf60fcfaaff07572f50d5198dfd77fb61eca2f709eb385ca8d",
+    "target_digest": "b632ff9da7f3acaefbb6bb6af0e4c022edba856485fd00d894d5f7013c60f307"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. H. Hardin"
+    ],
+    "locator": "OEIS A229578, NAME and FORMULA under “Empirical for column k:”, all seven lines k=1 through k=7. The AUTHOR field credits R. H. Hardin and gives 26 September 2013.",
+    "path": "README.md",
+    "prior_credit": "A229578 credits R. H. Hardin and labels the seven lines empirical. The TrureTuring archive credits Chang and Shrock (2001) with a partition-function result implying the k=2 line. The fixed TrureTuring theorem HardinA229578.result proves the full conjunction, including the other six lines and every stated threshold.",
+    "revision": "ff6635373f5f9d75c91730178b64b9c1bec66771",
+    "sha256": "978b4a50cc9d9abf60fcfaaff07572f50d5198dfd77fb61eca2f709eb385ca8d"
+  },
+  "source_digest": "978b4a50cc9d9abf60fcfaaff07572f50d5198dfd77fb61eca2f709eb385ca8d",
+  "sources": {
+    "README.md": {
+      "sha256": "978b4a50cc9d9abf60fcfaaff07572f50d5198dfd77fb61eca2f709eb385ca8d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\nprivate def hardinA229578Lo {m : ℕ} (i : Fin (m - 1)) : Fin m :=\n  ⟨i.val, by omega⟩\n\nprivate def hardinA229578Hi {m : ℕ} (i : Fin (m - 1)) : Fin m :=\n  ⟨i.val + 1, by omega⟩\n\n/-- Count monochromatic bonds in the horizontal, vertical and two diagonal directions. -/\ndef hardinA229578Defects {n k : ℕ} (f : Fin n × Fin k → Fin 4) : ℕ :=\n  (∑ i : Fin n, ∑ j : Fin (k - 1),\n    if f (i, hardinA229578Lo j) = f (i, hardinA229578Hi j) then 1 else 0) +\n  (∑ i : Fin (n - 1), ∑ j : Fin k,\n    if f (hardinA229578Lo i, j) = f (hardinA229578Hi i, j) then 1 else 0) +\n  (∑ i : Fin (n - 1), ∑ j : Fin (k - 1),\n    if f (hardinA229578Lo i, hardinA229578Lo j) =\n      f (hardinA229578Hi i, hardinA229578Hi j) then 1 else 0) +\n  (∑ i : Fin (n - 1), ∑ j : Fin (k - 1),\n    if f (hardinA229578Lo i, hardinA229578Hi j) =\n      f (hardinA229578Hi i, hardinA229578Lo j) then 1 else 0)\n\n/-- Every smaller colour must occur earlier in the row-major word. -/\ndef hardinA229578Canonical {n k : ℕ} (f : Fin n × Fin k → Fin 4) : Prop :=\n  let word : Fin (n * k) → Fin 4 := fun i => f (finProdFinEquiv.symm i)\n  ∀ i b, b < word i → ∃ j, j < i ∧ word j = b\n\n/-- Count the row-major canonical colourings with one monochromatic bond. -/\nnoncomputable def hardinA229578Count (n k : ℕ) : ℕ := by\n  classical\n  exact (Finset.univ.filter fun f : Fin n × Fin k → Fin 4 =>\n    hardinA229578Defects f = 1 ∧ hardinA229578Canonical f).card\n\n/-- The seven empirical column recurrences of OEIS A229578. -/\ndef wishpool_target_prop : Prop :=\n    (∀ n : ℕ, 6 < n → (hardinA229578Count n 1 : ℤ) =\n      8*(hardinA229578Count (n-1) 1 : ℤ)-22*(hardinA229578Count (n-2) 1 : ℤ)+\n        24*(hardinA229578Count (n-3) 1 : ℤ)-9*(hardinA229578Count (n-4) 1 : ℤ)) ∧\n    (∀ n : ℕ, 3 < n → (hardinA229578Count n 2 : ℤ) =\n      4*(hardinA229578Count (n-1) 2 : ℤ)-4*(hardinA229578Count (n-2) 2 : ℤ)) ∧\n    (∀ n : ℕ, 5 < n → (hardinA229578Count n 3 : ℤ) =\n      6*(hardinA229578Count (n-1) 3 : ℤ)-13*(hardinA229578Count (n-2) 3 : ℤ)+\n        12*(hardinA229578Count (n-3) 3 : ℤ)-4*(hardinA229578Count (n-4) 3 : ℤ)) ∧\n    (∀ n : ℕ, 7 < n → (hardinA229578Count n 4 : ℤ) =\n      6*(hardinA229578Count (n-1) 4 : ℤ)-13*(hardinA229578Count (n-2) 4 : ℤ)+\n        12*(hardinA229578Count (n-3) 4 : ℤ)-4*(hardinA229578Count (n-4) 4 : ℤ)) ∧\n    (∀ n : ℕ, 7 < n → (hardinA229578Count n 5 : ℤ) =\n      6*(hardinA229578Count (n-1) 5 : ℤ)-13*(hardinA229578Count (n-2) 5 : ℤ)+\n        12*(hardinA229578Count (n-3) 5 : ℤ)-4*(hardinA229578Count (n-4) 5 : ℤ)) ∧\n    (∀ n : ℕ, 7 < n → (hardinA229578Count n 6 : ℤ) =\n      6*(hardinA229578Count (n-1) 6 : ℤ)-13*(hardinA229578Count (n-2) 6 : ℤ)+\n        12*(hardinA229578Count (n-3) 6 : ℤ)-4*(hardinA229578Count (n-4) 6 : ℤ)) ∧\n    (∀ n : ℕ, 7 < n → (hardinA229578Count n 7 : ℤ) =\n      6*(hardinA229578Count (n-1) 7 : ℤ)-13*(hardinA229578Count (n-2) 7 : ℤ)+\n        12*(hardinA229578Count (n-3) 7 : ℤ)-4*(hardinA229578Count (n-4) 7 : ℤ))\n",
+    "state": "preparing",
+    "target_digest": "b632ff9da7f3acaefbb6bb6af0e4c022edba856485fd00d894d5f7013c60f307"
+  },
+  "target_id": "proposition"
+}
