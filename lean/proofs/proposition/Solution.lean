@@ -22,7 +22,7 @@ private theorem hardinA229578_count_eq (n k : ℕ) :
   intro f
   have hcanonical : hardinA229578Canonical f ↔ KingGrid.normal f := Iff.rfl
   simp only [Finset.mem_filter, Finset.mem_univ, true_and, hcanonical,
-    KingGrid.OneDefect, hardinA229578_monoCard_eq f]
+    KingGrid.OneDefect, Set.mem_setOf_eq, hardinA229578_monoCard_eq f]
 
 theorem wishpool_solution : wishpool_target_prop := by
   simpa only [wishpool_target_prop, hardinA229578_count_eq] using HardinA229578.result
